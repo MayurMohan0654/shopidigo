@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Auth.css';
+const SERVER_URI = import.meta.env.VITE_SERVER_URI;
 
 const VendorLogin = () => {
   const [formData, setFormData] = useState({
@@ -24,7 +25,7 @@ const VendorLogin = () => {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:5000/api/vendor/auth/login', {
+      const response = await fetch(`${SERVER_URI}/api/vendor/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

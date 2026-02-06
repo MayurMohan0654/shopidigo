@@ -3,6 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import './Auth.css';
 import './VendorAuth.css';
 
+const SERVER_URI = import.meta.env.VITE_SERVER_URI;
+
 const VendorRegister = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -80,7 +82,7 @@ const VendorRegister = () => {
     try {
       const { confirmPassword, ...submitData } = formData;
       
-      const response = await fetch('http://localhost:5000/api/vendor/auth/register', {
+      const response = await fetch(`${SERVER_URI}/api/vendor/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

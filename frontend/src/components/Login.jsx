@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Auth.css';
+const SERVER_URI = import.meta.env.VITE_SERVER_URI;
 
 const Login = () => {
   const [userType, setUserType] = useState('customer'); // 'customer' or 'vendor'
@@ -39,8 +40,8 @@ const Login = () => {
 
     try {
       const apiEndpoint = userType === 'vendor' 
-        ? 'http://localhost:5000/api/vendor/auth/login'
-        : 'http://localhost:5000/api/auth/login';
+        ? `${SERVER_URI}/api/vendor/auth/login`
+        : `${SERVER_URI}/api/auth/login`;
 
       const loginData = userType === 'vendor'
         ? { email: formData.email, passwordHash: formData.passwordHash }

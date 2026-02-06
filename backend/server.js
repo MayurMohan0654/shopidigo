@@ -11,11 +11,12 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const database = process.env.DB_URL;
 
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect('mongodb+srv://mayurmohan2486:LMSLMS@lms.0gvxn.mongodb.net/shop', {
+mongoose.connect(database, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 });

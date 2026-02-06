@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Auth.css';
 import './VendorAuth.css';
+const SERVER_URI = import.meta.env.VITE_SERVER_URI;
+
 
 const Register = () => {
   const [userType, setUserType] = useState('customer'); // 'customer' or 'vendor'
@@ -95,14 +97,13 @@ const Register = () => {
 
     try {
       if (userType === 'customer') {
-        // Customer registration logic
         if (customerFormData.pass !== customerFormData.confirmPass) {
           setError('Passwords do not match');
           setLoading(false);
           return;
         }
 
-        const response = await fetch('http://localhost:5000/api/auth/register', {
+        const response = await fetch(`${SERVER_URI}/api/auth/register`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -132,7 +133,7 @@ const Register = () => {
 
         const { confirmPassword, ...submitData } = vendorFormData;
         
-        const response = await fetch('http://localhost:5000/api/vendor/auth/register', {
+        const response = await fetch(`${SERVER_URI}/api/vendor/auth/register`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

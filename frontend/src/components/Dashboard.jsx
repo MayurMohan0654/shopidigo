@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Dashboard.css';
+const SERVER_URI = import.meta.env.VITE_SERVER_URI;
+
 
 const Dashboard = () => {
   const [products, setProducts] = useState([]);
@@ -82,7 +84,7 @@ const Dashboard = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/products');
+      const response = await fetch(`${SERVER_URI}/api/products`);
       const data = await response.json();
       
       if (response.ok) {

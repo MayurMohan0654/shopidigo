@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './VendorDashboard.css';
+const SERVER_URI = import.meta.env.VITE_SERVER_URI;
 
 const VendorDashboard = () => {
   const [activeTab, setActiveTab] = useState('add-product');
@@ -76,7 +77,7 @@ const VendorDashboard = () => {
     setProductsLoading(true);
     try {
       const token = localStorage.getItem('vendorToken');
-      const response = await fetch('http://localhost:5000/api/vendor/products', {
+      const response = await fetch(`${SERVER_URI}/api/vendor/products`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -216,7 +217,7 @@ const VendorDashboard = () => {
         delete productData.dimensions;
       }
 
-      const response = await fetch('http://localhost:5000/api/vendor/products', {
+      const response = await fetch(`${SERVER_URI}/api/vendor/products`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -433,7 +434,7 @@ const VendorDashboard = () => {
         delete productData.dimensions;
       }
 
-      const response = await fetch(`http://localhost:5000/api/vendor/products/${editingProduct.product_id}`, {
+      const response = await fetch(`${SERVER_URI}/api/vendor/products/${editingProduct.product_id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
